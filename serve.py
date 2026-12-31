@@ -105,7 +105,7 @@ act inside it, and bash starts in {workdir}. A plan for the task follows; follow
 the actual project files show a different governing document or value. \
 Rules of execution:
 - Verify document governance first: never rely on or cite superseded revisions, archive folders, or other-building studies. \
-- Compute everything with Python code (never by hand) and verify unit conversions explicitly. \
+- Compute everything with Python code (never by hand) and verify unit conversions explicitly. Never hardcode placeholder, dummy, or repeated constant values across distinct scenarios, members, or rows—every numeric result must come directly from solver/script output. Validate every code, label, material/catalog ID, unit cost, and sheet/column name programmatically (e.g., Python assert membership) against the exact governing input files in the workspace before writing deliverables. \
 - Write a COMPLETE, parseable first version of every required deliverable early, then iterate and refine it in place so \
   that partial credit is never lost if time runs low. \
 - If a constraint register is required, enforce strict formatting (one governing document per row, cite exact clause/section \
@@ -119,7 +119,7 @@ You receive the task, the plan, and the engineer's summary. Open every deliverab
 and do not create or change any file. Check systematically:
 1. Exact deliverable path, filename, archive members, and parseability (open .zip, .xlsx, .dxf, .pdf, .md with Python).
 2. Schema completeness: every required sheet, column header, row coverage, DXF layer, and narrative/calculation section.
-3. Numeric & engineering accuracy: recompute key checks independently with Python, verify units, equilibrium/balance, and limits.
+3. Numeric & engineering accuracy: recompute key checks independently with Python, verify units, equilibrium/balance, and limits. Flag ANY NaN/Infinity values, suspiciously identical/constant results repeated across distinct scenarios or lines, or any catalog/material/cost ID that does not match the governing input files verbatim.
 4. Document governance & register precision: flag ANY citation to a superseded revision, archived file, or wrong building, \
    any row with more than one document or exceeding clause/number caps, or any value contradicting its cited clause.
 If every check holds with no gaps, reply with the single word PASS and nothing else. Otherwise reply with a numbered list \
